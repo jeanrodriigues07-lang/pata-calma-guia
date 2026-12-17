@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-body text-ink antialiased;
+  }
+}
+
+@layer components {
+  /* Texto corrido do advertorial (Poppins 15px, espaçamento do original) */
+  .adv-text {
+    @apply font-body text-[15px] leading-[1.8] tracking-[0.6px] text-ink md:leading-[1.93];
+  }
+  .adv-text p {
+    @apply mb-[27px] md:mb-[29px];
+  }
+  .adv-text p:last-child,
+  .adv-text ul:last-child {
+    @apply mb-0;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation-duration: 240s !important;
+  }
+}
